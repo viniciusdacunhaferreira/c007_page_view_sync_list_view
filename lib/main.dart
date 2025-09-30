@@ -1,8 +1,8 @@
 import 'package:c007_page_view_sync_list_view/helpers/app_scroll_behavior.dart';
-import 'package:c007_page_view_sync_list_view/list_view_screen.dart';
-import 'package:c007_page_view_sync_list_view/page_view_screen.dart';
 import 'package:c007_page_view_sync_list_view/helpers/rainbow_colors.dart';
 import 'package:c007_page_view_sync_list_view/helpers/split_view.dart';
+import 'package:c007_page_view_sync_list_view/list_view_screen.dart';
+import 'package:c007_page_view_sync_list_view/page_view_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -10,6 +10,7 @@ void main() {
 }
 
 final rainbowColors = RainbowColors.generate();
+final currentColorIndex = ValueNotifier<int>(0);
 
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
@@ -23,9 +24,11 @@ class MainApp extends StatelessWidget {
       home: SplitView(
         leftBuilder: (_) => PageViewScreen(
           allColors: rainbowColors,
+          currentColorIndex: currentColorIndex,
         ),
         rightBuilder: (_) => ListViewScreen(
           allColors: rainbowColors,
+          currentColorIndex: currentColorIndex,
         ),
       ),
     );
