@@ -10,7 +10,7 @@ void main() {
 }
 
 final rainbowColors = RainbowColors.generate();
-final color = ValueNotifier<ColorInfo>(rainbowColors.first);
+final currentColorIndex = ValueNotifier<int>(0);
 
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
@@ -24,9 +24,11 @@ class MainApp extends StatelessWidget {
       home: SplitView(
         leftBuilder: (_) => PageViewScreen(
           allColors: rainbowColors,
+          currentColorIndex: currentColorIndex,
         ),
         rightBuilder: (_) => ListViewScreen(
           allColors: rainbowColors,
+          currentColorIndex: currentColorIndex,
         ),
       ),
     );
