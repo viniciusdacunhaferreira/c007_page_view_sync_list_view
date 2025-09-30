@@ -9,6 +9,8 @@ void main() {
   runApp(const MainApp());
 }
 
+// * Start from index 0
+final currentPageIndex = ValueNotifier(0);
 final rainbowColors = RainbowColors.generate();
 
 class MainApp extends StatelessWidget {
@@ -23,9 +25,11 @@ class MainApp extends StatelessWidget {
       home: SplitView(
         leftBuilder: (_) => PageViewScreen(
           allColors: rainbowColors,
+          currentPageIndexNotifier: currentPageIndex,
         ),
         rightBuilder: (_) => ListViewScreen(
           allColors: rainbowColors,
+          currentPageIndexNotifier: currentPageIndex,
         ),
       ),
     );
